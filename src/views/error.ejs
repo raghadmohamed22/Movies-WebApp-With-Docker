@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error <%= status %></title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <nav class="nav-group">
+        <a class="brand" href="/">Movie<span> App</span></a>
+        <a class="btn" href="/">Home</a>
+        <a class="btn" href="/login">Login</a>
+      </nav>
+    </header>
+
+    <section class="panel form-box">
+      <p class="error-code"><%= status %></p>
+      <h1><%= message %></h1>
+      <a class="btn btn-primary" href="/">Go Back</a>
+    </section>
+  </div>
+</body>
+</html>

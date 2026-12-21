@@ -1,0 +1,23 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: movies-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build: .
+    container_name: movies-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      MONGO_URL: mongodb://mongo:27017/moviesDB
+      SESSION_SECRET: change-this-secret-in-prod
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:

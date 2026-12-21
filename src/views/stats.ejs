@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stats</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <nav class="nav-group">
+        <a class="brand" href="/">Movie<span> App</span></a>
+        <a class="btn" href="/">Back to Movies</a>
+        <form action="/logout" method="POST" style="display:inline;">
+          <button type="submit">Logout</button>
+        </form>
+      </nav>
+    </header>
+
+    <section class="panel">
+      <h1>Movies Per Genre</h1>
+      <% if (stats.length === 0) { %>
+        <p>No data yet.</p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Genre</th>
+              <th>Movies Count</th>
+              <th>Average Rating</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% stats.forEach((item) => { %>
+              <tr>
+                <td><%= item._id %></td>
+                <td><%= item.count %></td>
+                <td><%= item.avgRating != null ? item.avgRating.toFixed(1) : 'N/A' %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      <% } %>
+    </section>
+  </div>
+</body>
+</html>

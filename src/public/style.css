@@ -1,0 +1,154 @@
+:root {
+  --bg: #f3f0ea;
+  --surface: #fcfbf8;
+  --ink: #181a1f;
+  --muted: #5a606a;
+  --line: #d8d4cb;
+  --nav-bg: #16191f;
+  --nav-ink: #f4f1ea;
+  --accent: #1f4d3a;
+  --accent-hover: #173b2c;
+  --focus-ring: rgba(31, 77, 58, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  padding: 28px 18px 48px;
+}
+
+.navbar,
+nav {
+  max-width: 920px;
+  margin: 0 auto 44px;
+  padding: 12px 20px;
+  background-color: var(--nav-bg);
+  color: var(--nav-ink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(22, 25, 31, 0.12);
+}
+
+.navbar a,
+nav a {
+  color: var(--nav-ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.navbar a:hover,
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar .btn-secondary,
+nav .btn-secondary,
+.navbar a.register-btn,
+nav a.register-btn {
+  background-color: var(--surface);
+  color: var(--nav-bg);
+  font-weight: 600;
+}
+
+.auth-card,
+.card,
+.login-box,
+form.auth-form {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 32px 34px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 rgba(24, 26, 31, 0.14);
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background-color: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background-color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+button:active,
+.btn:active {
+  transform: translateY(1px);
+}
