@@ -4,55 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Movies</title>
-<link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <nav class="nav-group">
-         <a class="brand" href="/">Movie<span> App</span></a>
-        <span>Hi, <strong><%= user.name %></strong></span>
-        <span class="badge"><%= user.role %></span>
-        <a class="btn" href="/stats">Stats</a>
-        <% if (user.role === 'admin') { %>
-          <a class="btn btn-primary" href="/add">+ Add Movie</a>
-        <% } %>
-        <form action="/logout" method="POST" style="display:inline;">
-          <button type="submit">Logout</button>
-        </form>
-      </nav>
-    </header>
+  <%- include("partials/navbar") %>
 
-    <h1>All Movies</h1>
+  <main class="container">
+    <div class="page-header">
+      <h1>Movies Catalog</h1>
+      <% if (currentUser && currentUser.role === "admin") { %>
+        <a class="btn btn-primary" href="/add">+ Add Movie</a>
+      <% } %>
+    </div>
 
     <% if (movies.length === 0) { %>
-      <div class="panel">
-        <p>No movies yet.<% if (user.role === 'admin') { %> Add the first one!<% } %></p>
+      <div class="card">
+        <p class="subtitle">No movies added yet.</p>
       </div>
     <% } else { %>
-      <div class="grid-movies">
-        <% movies.forEach((movie) => { %>
-          <article class="movie-card">
-            <div>
-              <span class="movie-genre"><%= movie.genre %></span>
-              <h2 style="margin: 10px 0 6px;"><%= movie.title %></h2>
-              <p class="movie-meta">
-                Year: <%= movie.year || 'N/A' %> &middot;
-                Rating: <span class="rating-pill"><%= movie.rating != null ? movie.rating + ' / 10' : 'N/A' %></span>
-              </p>
-            </div>
-            <% if (user.role === 'admin') { %>
-              <div class="actions">
-                <a class="btn" href="/edit/<%= movie._id %>">Edit</a>
-                <form action="/delete/<%= movie._id %>?_method=DELETE" method="POST" style="display:inline;">
-                  <button class="btn-danger" type="submit">Delete</button>
-                </form>
-              </div>
-            <% } %>
-          </article>
-        <% }) %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Genre</th>
+              <th>Year</th>
+              <th>Rating</th>
+              <% if (currentUser && currentUser.role === "admin") { %>
+                <th>Actions</th>
+              <% } %>
+            </tr>
+          </thead>
+          <tbody>
+            <% movies.forEach(movie => { %>
+              <tr>
+                <td class="movie-title"><%= movie.title %></td>
+                <td><span class="badge"><%= movie.genre %></span></td>
+                <td><%= movie.year || "-" %></td>
+                <td><%= movie.rating !== undefined && movie.rating !== null ? movie.rating + " / 10" : "-" %></td>
+                <% if (currentUser && currentUser.role === "admin") { %>
+                  <td>
+                    <div class="actions">
+                      <a class="btn btn-outline btn-sm" href="/edit/<%= movie._id %>">Edit</a>
+                      <form class="inline-form" action="/delete/<%= movie._id %>?_method=DELETE" method="POST">
+                        <button class="btn btn-primary btn-sm" type="submit">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                <% } %>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
       </div>
     <% } %>
-  </div>
+  </main>
 </body>
 </html>

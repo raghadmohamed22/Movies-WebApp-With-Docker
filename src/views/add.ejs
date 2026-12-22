@@ -4,42 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add Movie</title>
-<link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <nav class="nav-group">
-        <a class="brand" href="/">Movie<span> App</span></a>
-        <a class="btn" href="/">Back to Movies</a>
-      </nav>
-    </header>
+  <%- include("partials/navbar") %>
 
-    <section class="panel form-box">
+  <main class="container">
+    <div class="card auth-card">
       <h1>Add Movie</h1>
+      <p class="subtitle">Create a new movie record.</p>
+
       <% if (error) { %>
-        <div class="alert"><%= error %></div>
+        <div class="alert-error"><%= error %></div>
       <% } %>
+
       <form action="/add" method="POST">
-        <div class="field">
+        <div class="form-group">
           <label for="title">Title</label>
           <input id="title" name="title" type="text" required />
         </div>
-        <div class="field">
+        <div class="form-group">
           <label for="genre">Genre</label>
           <input id="genre" name="genre" type="text" required />
         </div>
-        <div class="field">
+        <div class="form-group">
           <label for="year">Year</label>
-          <input id="year" name="year" type="number" />
+          <input id="year" name="year" type="number" min="1888" max="2100" />
         </div>
-        <div class="field">
+        <div class="form-group">
           <label for="rating">Rating (0 - 10)</label>
           <input id="rating" name="rating" type="number" step="0.1" min="0" max="10" />
         </div>
-        <button class="btn-primary" type="submit">Save Movie</button>
+        <button class="btn btn-primary" type="submit">Save Movie</button>
       </form>
-    </section>
-  </div>
+    </div>
+  </main>
 </body>
 </html>

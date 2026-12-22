@@ -3,46 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stats</title>
+  <title>Movies Stats</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="topbar">
-      <nav class="nav-group">
-        <a class="brand" href="/">Movie<span> App</span></a>
-        <a class="btn" href="/">Back to Movies</a>
-        <form action="/logout" method="POST" style="display:inline;">
-          <button type="submit">Logout</button>
-        </form>
-      </nav>
-    </header>
+  <%- include("partials/navbar") %>
 
-    <section class="panel">
-      <h1>Movies Per Genre</h1>
-      <% if (stats.length === 0) { %>
-        <p>No data yet.</p>
-      <% } else { %>
-        <table>
-          <thead>
+  <main class="container">
+    <div class="page-header">
+      <h1>Movies per Genre</h1>
+      <a class="btn btn-outline" href="/">Back to Movies</a>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Genre</th>
+            <th>Movies Count</th>
+            <th>Average Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (stats.length === 0) { %>
             <tr>
-              <th>Genre</th>
-              <th>Movies Count</th>
-              <th>Average Rating</th>
+              <td colspan="3">No statistics available yet.</td>
             </tr>
-          </thead>
-          <tbody>
-            <% stats.forEach((item) => { %>
+          <% } else { %>
+            <% stats.forEach(item => { %>
               <tr>
-                <td><%= item._id %></td>
+                <td class="movie-title"><%= item._id %></td>
                 <td><%= item.count %></td>
-                <td><%= item.avgRating != null ? item.avgRating.toFixed(1) : 'N/A' %></td>
+                <td><%= item.avgRating !== null && item.avgRating !== undefined ? item.avgRating.toFixed(2) : "-" %></td>
               </tr>
             <% }) %>
-          </tbody>
-        </table>
-      <% } %>
-    </section>
-  </div>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </main>
 </body>
 </html>

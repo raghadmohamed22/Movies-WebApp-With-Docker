@@ -1,0 +1,21 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="/">Movies App</a>
+    <div class="nav-links">
+      <% if (currentUser) { %>
+        <a href="/">Movies</a>
+        <a href="/stats">Stats</a>
+        <% if (currentUser.role === "admin") { %>
+          <a href="/add">Add Movie</a>
+        <% } %>
+        <span class="user-pill"><%= currentUser.name %> (<%= currentUser.role %>)</span>
+        <form class="inline-form" action="/logout" method="POST">
+          <button class="btn btn-outline btn-sm" type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
