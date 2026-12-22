@@ -1,71 +1,121 @@
-const Movie = require('../models/Movie');
+const Movie = require("../models/Movie");
 
-exports.index = async (req, res) => {
-  const movies = await Movie.find().sort({ createdAt: -1 });
-  res.render('index', { movies });
+exports.listMovies = async (req, res) => {
+  try {
+    const movies = await Movie.find().sort({ createdAt: -1 });
+    res.render("index", { movies });
+  } catch (err) {
+    console.error("List movies error:", err);
+    res.status(500).render("error", {
+      status: 500,
+      message: "Failed to load movies."
+    });
+  }
 };
 
 exports.stats = async (req, res) => {
-  const stats = await Movie.aggregate([
-    {
-      $group: {
-        _id: '$genre',
-        count: { $sum: 1 },
-        avgRating: { $avg: '$rating' }
+  try {
+    const stats = await Movie.aggregate([
+      {
+        $group: {
+          _id: "$genre",
+          count: { $sum: 1 },
+          avgRating: { $avg: "$rating" }
+        }
+      },
+      {
+        $sort: { count: -1, _id: 1 }
       }
-    },
-    { $sort: { count: -1 } }
-  ]);
-  res.render('stats', { stats });
+    ]);
+
+    res.render("stats", { stats });
+  } catch (err) {
+    console.error("Stats error:", err);
+    res.status(500).render("error", {
+      status: 500,
+      message: "Failed to compute movie statistics."
+    });
+  }
 };
 
-exports.showAdd = (req, res) => {
-  res.render('add', { error: null });
+exports.showAddForm = (req, res) => {
+  res.render("add", { error: null });
 };
 
-exports.create = async (req, res) => {
+exports.createMovie = async (req, res) => {
   try {
     const { title, genre, year, rating } = req.body;
     await Movie.create({
       title,
       genre,
       year: year ? Number(year) : undefined,
-      rating: rating !== '' ? Number(rating) : undefined
+      rating: rating !== "" && rating !== undefined ? Number(rating) : undefined
     });
-    res.redirect('/');
+    res.redirect("/");
   } catch (err) {
-    res.render('add', { error: 'Failed to add movie.' });
+    console.error("Create movie error:", err);
+    res.status(400).render("add", { error: "Please check movie fields (title and genre are required, rating 0-10)." });
   }
 };
 
-exports.showEdit = async (req, res) => {
-  const movie = await Movie.findById(req.params.id);
-  if (!movie) {
-    return res.status(404).render('error', { status: 404, message: 'Movie not found.' });
+exports.showEditForm = async (req, res) => {
+  try {
+    const movie = await Movie.findById(req.params.id);
+    if (!movie) {
+      return res.status(404).render("error", {
+        status: 404,
+        message: "Movie not found."
+      });
+    }
+    res.render("edit", { movie, error: null });
+  } catch (err) {
+    console.error("Show edit error:", err);
+    res.status(400).render("error", {
+      status: 400,
+      message: "Invalid movie ID."
+    });
   }
-  res.render('edit', { movie, error: null });
 };
 
-exports.update = async (req, res) => {
+exports.updateMovie = async (req, res) => {
   try {
     const { title, genre, year, rating } = req.body;
-    await Movie.findByIdAndUpdate(
+    const movie = await Movie.findByIdAndUpdate(
       req.params.id,
       {
         title,
         genre,
         year: year ? Number(year) : undefined,
-        rating: rating !== '' ? Number(rating) : undefined
+        rating: rating !== "" && rating !== undefined ? Number(rating) : undefined
       },
-      { runValidators: true }
+      { new: true, runValidators: true }
     );
-    res.redirect('/');
+
+    if (!movie) {
+      return res.status(404).render("error", {
+        status: 404,
+        message: "Movie not found."
+      });
+    }
+    res.redirect("/");
   } catch (err) {
-    res.status(400).render('error', { status: 400, message: 'Failed to update movie.' });
+    console.error("Update movie error:", err);
+    res.status(400).render("error", {
+      status: 400,
+      message: "Could not update movie."
+    });
   }
 };
 
-exports.remove = async (req, res) => {
-  await Movie.findByIdAndDelete(req.params.id);
-  res.redirect('/');
+exports.deleteMovie = async (req, res) => {
+  try {
+    await Movie.findByIdAndDelete(req.params.id);
+    res.redirect("/");
+  } catch (err) {
+    console.error("Delete movie error:", err);
+    res.status(400).render("error", {
+      status: 400,
+      message: "Could not delete movie."
+    });
+  }
 };

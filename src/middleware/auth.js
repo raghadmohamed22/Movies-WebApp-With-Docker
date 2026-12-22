@@ -1,19 +1,21 @@
 function isLoggedIn(req, res, next) {
-  if (!req.session || !req.session.user) {
-    return res.redirect('/login');
+  if (req.session && req.session.user) {
+    return next();
   }
-  next();
+  return res.redirect("/login");
 }
 
 function isAdmin(req, res, next) {
-  if (!req.session.user || req.session.user.role !== 'admin') {
-    return res.status(403).render('error', {
+  if (!req.session || !req.session.user) {
+    return res.redirect("/login");
+  }
+  if (req.session.user.role !== "admin") {
+    return res.status(403).render("error", {
       status: 403,
-      message: 'Forbidden: Admins only.',
-      user: req.session.user || null
+      message: "Access denied. Admins only."
     });
   }
-  next();
+  return next();
 }
 
 module.exports = { isLoggedIn, isAdmin };
