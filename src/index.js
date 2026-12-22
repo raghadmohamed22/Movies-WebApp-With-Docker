@@ -12,16 +12,13 @@ const PORT = process.env.PORT || 3000;
 const MONGO_URL = process.env.MONGO_URL || "mongodb://mongo:27017/moviesDB";
 const SESSION_SECRET = process.env.SESSION_SECRET || "dev-secret-change-me";
 
-// View engine & views path (inside src/)
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
-// Body parsing, static files, and method-override
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
 app.use(methodOverride("_method"));
 
-// Sessions
 app.use(
   session({
     secret: SESSION_SECRET,
@@ -34,17 +31,14 @@ app.use(
   })
 );
 
-// Make current user available in all EJS templates
 app.use((req, res, next) => {
   res.locals.currentUser = req.session.user || null;
   next();
 });
 
-// Routes
 app.use("/", authRoutes);
 app.use("/", movieRoutes);
 
-// 404 fallback
 app.use((req, res) => {
   res.status(404).render("error", {
     status: 404,
@@ -52,7 +46,6 @@ app.use((req, res) => {
   });
 });
 
-// Connect to MongoDB then start server
 mongoose
   .connect(MONGO_URL)
   .then(() => {
